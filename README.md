@@ -1,6 +1,6 @@
 # Accidentabilidad laboral en Chile: base de datos SQL y análisis exploratorio (2014–2025)
 
-Base de datos relacional y análisis exploratorio de los accidentes del trabajo, de trayecto y enfermedades profesionales cubiertos por el seguro de la Ley N° 16.744, construida a partir de los anuarios estadísticos de la Superintendencia de Seguridad Social (SUSESO).
+Base de datos relacional y análisis exploratorio de los accidentes del trabajo, de trayecto y enfermedades profesionales cubiertos por el seguro de la Ley N° 16.744, construida a partir de los anuarios estadísticos de la Superintendencia de Seguridad Social (SUSESO), con análisis territorial en mapas regionales.
 
 ## Problema
 
@@ -14,7 +14,7 @@ Este proyecto transforma doce anuarios (2014–2025) en una base de datos limpia
 2. ¿Qué sectores tienen la mayor tasa de accidentes y cuáles concentran el mayor volumen?
 3. ¿Dónde son más graves los accidentes, medidos por días perdidos por accidente y tasa de mortalidad?
 4. ¿Qué brechas existen por sexo en accidentes del trabajo, de trayecto y enfermedades profesionales?
-5. ¿Cómo varía la accidentabilidad entre regiones, normalizada por trabajadores protegidos?
+5. ¿Cómo se distribuye territorialmente la accidentabilidad entre regiones, normalizada por trabajadores protegidos, y cómo ha cambiado en el tiempo?
 6. ¿Cómo se compara la ACHS con MUSEG e IST, sector por sector?
 7. ¿Influye el tamaño de la empresa en la frecuencia y la gravedad de los accidentes?
 
@@ -27,6 +27,7 @@ Este proyecto transforma doce anuarios (2014–2025) en una base de datos limpia
 | Formato | Un archivo `.xlsx` por año |
 | Cobertura | Capítulo I: Régimen de Accidentes del Trabajo y Enfermedades Profesionales |
 | Desagregaciones | Actividad económica, región, sexo, tamaño de empresa y organismo administrador (ACHS, MUSEG, IST, ISL) |
+| Cartografía | División regional oficial de Chile (shapefile), Biblioteca del Congreso Nacional (BCN) |
 
 Los archivos originales no se incluyen en el repositorio; se descargan con `src/descarga.py`.
 
@@ -34,6 +35,7 @@ Consideraciones:
 
 - Las tasas oficiales de accidentabilidad excluyen al ISL debido a la subnotificación de sus denuncias.
 - La clasificación de actividad económica puede cambiar entre ediciones; la armonización aplicada se documenta en el notebook de extracción.
+- SUSESO publica la información hasta nivel regional; no existen datos públicos de accidentabilidad por comuna.
 
 ## Metodología
 
@@ -42,6 +44,7 @@ Consideraciones:
 3. **Base de datos**: los datos se cargan en SQLite con tablas de dimensiones (año, actividad económica, región, organismo administrador, sexo, tamaño de empresa) y tablas de hechos por nivel de desagregación.
 4. **Consultas SQL**: CTE, JOIN, agregaciones, funciones de ventana (`LAG`, `RANK`) y vistas reutilizables. Una consulta por pregunta de análisis.
 5. **Análisis exploratorio**: visualizaciones en Seaborn con un estilo gráfico unificado.
+6. **Análisis territorial**: unión de los indicadores regionales con la cartografía BCN mediante GeoPandas y mapas coropléticos por indicador y por año, con la misma paleta del resto de las figuras.
 
 Indicadores principales:
 
@@ -54,7 +57,7 @@ Indicadores principales:
 ```text
 accidentabilidad-laboral-chile-eda-sql/
 ├── data/
-│   ├── raw/            # anuarios .xlsx descargados (no se versionan)
+│   ├── raw/            # anuarios .xlsx y shapefile regional (no se versionan)
 │   └── processed/      # tablas en formato largo (.csv)
 ├── db/                 # base SQLite (regenerable, no se versiona)
 ├── sql/
@@ -62,10 +65,11 @@ accidentabilidad-laboral-chile-eda-sql/
 │   ├── vistas.sql      # vistas de tasas e indicadores
 │   └── consultas/      # una consulta por pregunta de análisis
 ├── src/
-│   ├── descarga.py     # descarga de anuarios
+│   ├── descarga.py     # descarga de anuarios y cartografía
 │   ├── extraccion.py   # lectura de cuadros por título y paso a formato largo
 │   ├── carga_db.py     # creación y carga de la base SQLite
-│   └── graficos.py     # estilo Seaborn y funciones de gráficos
+│   ├── graficos.py     # estilo Seaborn y funciones de gráficos
+│   └── mapas.py        # unión con cartografía y mapas coropléticos
 ├── notebooks/
 │   ├── 01_extraccion_y_validacion.ipynb
 │   ├── 02_base_de_datos_y_consultas_sql.ipynb
@@ -100,7 +104,12 @@ En Linux o macOS, el entorno se activa con `source .venv/bin/activate`.
 
 ## Resultados clave
 
-Sección en desarrollo. Se completará con las cifras y figuras obtenidas en el análisis.
+Sección en desarrollo. Se completará con las cifras, figuras y mapas obtenidos en el análisis.
+
+## Limitaciones y próximos pasos
+
+- Análisis comunal, sujeto a que se publiquen datos de accidentabilidad a esa escala.
+- Las tasas oficiales no incluyen al ISL, por lo que las comparaciones entre organismos se limitan a las mutualidades.
 
 ## Tecnologías
 
@@ -108,6 +117,7 @@ Sección en desarrollo. Se completará con las cifras y figuras obtenidas en el 
 - pandas y openpyxl
 - SQLite y SQL
 - Seaborn y Matplotlib
+- GeoPandas
 - Jupyter
 
 ## Autor
