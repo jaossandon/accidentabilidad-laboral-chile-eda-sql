@@ -44,13 +44,19 @@ Consideraciones:
 3. **Base de datos**: los datos se cargan en SQLite con tablas de dimensiones (año, actividad económica, región, organismo administrador, sexo, tamaño de empresa) y tablas de hechos por nivel de desagregación.
 4. **Consultas SQL**: CTE, JOIN, agregaciones, funciones de ventana (`LAG`, `RANK`) y vistas reutilizables. Una consulta por pregunta de análisis.
 5. **Análisis exploratorio**: visualizaciones en Seaborn con un estilo gráfico unificado.
-6. **Análisis territorial**: unión de los indicadores regionales con la cartografía BCN mediante GeoPandas y mapas coropléticos por indicador y por año, con la misma paleta del resto de las figuras.
+6. **Análisis territorial**: unión de los indicadores regionales con la cartografía BCN con GeoPandas, a través del código de región, y mapas coropléticos de la tasa de accidentabilidad 2025, su cambio desde 2019 y la mortalidad 2023–2025.
 
-Indicadores principales:
+Indicadores principales, para un grupo $g$ (sector, región, sexo, tamaño u organismo) en un período dado:
 
-- Tasa de accidentabilidad: $T = \dfrac{\text{accidentes}}{\text{trabajadores protegidos}} \times 100$
-- Días perdidos promedio por accidente: $\bar{d} = \dfrac{\text{días perdidos}}{\text{accidentes}}$
-- Tasa de mortalidad: $M = \dfrac{\text{fallecidos}}{\text{trabajadores protegidos}} \times 10^{5}$
+$$
+T_g = \frac{A_g}{N_g} \times 100
+\qquad\qquad
+\bar{d}_g = \frac{D_g}{A_g}
+\qquad\qquad
+M_g = \frac{F_g}{N_g} \times 100\,000
+$$
+
+donde $A_g$ es el número de accidentes del trabajo y de trayecto, $N_g$ el promedio anual de trabajadores protegidos, $D_g$ los días perdidos y $F_g$ los fallecidos. $T_g$ es la tasa de accidentabilidad (%), $\bar{d}_g$ los días perdidos por accidente y $M_g$ la tasa de mortalidad por cada $100\,000$ trabajadores.
 
 ## Estructura del repositorio
 
@@ -73,7 +79,7 @@ accidentabilidad-laboral-chile-eda-sql/
 ├── notebooks/
 │   ├── 01_extraccion_y_validacion.ipynb
 │   ├── 02_base_de_datos_y_consultas_sql.ipynb
-│   └── 03_analisis_exploratorio.ipynb
+│   └── 03_visualizacion_y_mapas.ipynb
 ├── figuras/
 ├── resultados/
 ├── plan.md
@@ -98,18 +104,52 @@ Luego ejecutar los notebooks en orden:
 
 1. `notebooks/01_extraccion_y_validacion.ipynb`
 2. `notebooks/02_base_de_datos_y_consultas_sql.ipynb`
-3. `notebooks/03_analisis_exploratorio.ipynb`
+3. `notebooks/03_visualizacion_y_mapas.ipynb`
 
 En Linux o macOS, el entorno se activa con `source .venv/bin/activate`.
 
 ## Resultados clave
 
-Sección en desarrollo. Se completará con las cifras, figuras y mapas obtenidos en el análisis.
+**Datos y base de datos**
+
+- Se extrajeron 17 cuadros de 12 anuarios, con 30.213 registros en formato largo. El 99,78 % de los bloques (1.385 de 1.388) cuadra con los totales publicados, y se reproducen 47 de las 48 tasas oficiales por mutualidad.
+- La base SQLite tiene 15 tablas y 6.663 filas. Sus vistas reproducen exactamente las 36 tasas publicadas de las mutualidades entre 2014 y 2025.
+
+**Evolución.** La tasa de accidentabilidad de las mutualidades bajó de 4,99 % en 2014 a 3,37 % en 2025 ($-1{,}62$ pp, $-32{,}5$ %). La pandemia la redujo 26,6 % en 2020; tras un repunte hasta 2022, en 2025 quedó 0,69 pp bajo el nivel de 2019. IST tiene la tasa más alta en todo el período, y en 2025 MUSEG (3,20 %) quedó bajo la ACHS (3,29 %).
+
+! [Evolución de la tasa de accidentabilidad](figuras/03_evolucion_tasa.png)
+
+**Sectores.** Hoteles y restaurantes tiene la mayor tasa en 2025 (5,11 %), mientras que comercio, inmobiliarias y construcción concentran el 38,79 % de los accidentes. Industria manufacturera es el único sector entre los cuatro primeros en tasa y en volumen.
+
+! [Riesgo y volumen por sector](figuras/03_riesgo_volumen_sector.png)
+
+**Gravedad.** Frecuencia y gravedad no coinciden. En 2023–2025, transporte y comunicaciones tiene la mayor mortalidad (11,10 por cada $100\,000$ trabajadores) y servicios sociales y salud la menor (0,69). Minería tiene la menor tasa de accidentes (1,04 %), pero accidentes largos (33,4 días) y mortales (8,98).
+
+! [Gravedad por sector](figuras/03_gravedad_sector.png)
+
+**Brechas por sexo.** Las mujeres tienen menos accidentes del trabajo que los hombres (razón 0,83 en 2025), pero más accidentes de trayecto (1,48) y más enfermedades profesionales reconocidas (2,80).
+
+! [Brechas por sexo](figuras/03_brechas_sexo.png)
+
+**Territorio.** En 2025 Valparaíso tiene la mayor tasa (4,77 %, 1,41 veces la nacional), seguida por las regiones del sur; Atacama tiene la menor (2,23 %). Todas las regiones bajaron su tasa desde 2019. Atacama, en cambio, tiene la mayor mortalidad (16,57 por cada $100\,000$ trabajadores en 2023–2025).
+
+! [Mapas regionales](figuras/03_mapas_regionales.png)
+
+**ACHS frente a MUSEG e IST.** En 2025 la ACHS tiene una tasa menor que las otras dos mutualidades en conjunto en 8 de 16 sectores, con diferencias menores que 1 pp en todos.
+
+! [ACHS frente a MUSEG e IST](figuras/03_achs_por_sector.png)
+
+**Tamaño de empresa.** En 2015–2025 la tasa es máxima en empresas de 26 a 499 trabajadores (4,28 %), mientras que los días perdidos por accidente bajan de 27,51 en empresas de 1 a 9 trabajadores a 18,19 en las de 1.000 y más.
+
+! [Tamaño de empresa](figuras/03_tamano_empresa.png)
 
 ## Limitaciones y próximos pasos
 
-- Análisis comunal, sujeto a que se publiquen datos de accidentabilidad a esa escala.
-- Las tasas oficiales no incluyen al ISL, por lo que las comparaciones entre organismos se limitan a las mutualidades.
+- Los anuarios publican datos agregados, por lo que no es posible cruzar más de una dimensión a la vez ni controlar por características de personas o empresas.
+- Las tasas oficiales no incluyen al ISL, por lo que el análisis se limita a las mutualidades.
+- Los cuadros por región de 2018 y de 2022 a 2025 no suman exactamente el total nacional (coberturas sobre el 99 %).
+- Las comparaciones entre mutualidades, regiones y tamaños de empresa son descriptivas: no ajustan por la composición de sus trabajadores.
+- Próximos pasos: tasas estandarizadas por actividad económica, intervalos de confianza para las tasas de mortalidad y análisis comunal, sujeto a que se publiquen datos a esa escala.
 
 ## Tecnologías
 
