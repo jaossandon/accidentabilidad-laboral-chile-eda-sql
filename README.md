@@ -117,31 +117,31 @@ En Linux o macOS, el entorno se activa con `source .venv/bin/activate`.
 
 **Evolución.** La tasa de accidentabilidad de las mutualidades bajó de 4,99 % en 2014 a 3,37 % en 2025 ($-1{,}62$ pp, $-32{,}5$ %). La pandemia la redujo 26,6 % en 2020; tras un repunte hasta 2022, en 2025 quedó 0,69 pp bajo el nivel de 2019. IST tiene la tasa más alta en todo el período, y en 2025 MUSEG (3,20 %) quedó bajo la ACHS (3,29 %).
 
-! [Evolución de la tasa de accidentabilidad](figuras/03_evolucion_tasa.png)
+![Evolución de la tasa de accidentabilidad](figuras/03_evolucion_tasa.png)
 
 **Sectores.** Hoteles y restaurantes tiene la mayor tasa en 2025 (5,11 %), mientras que comercio, inmobiliarias y construcción concentran el 38,79 % de los accidentes. Industria manufacturera es el único sector entre los cuatro primeros en tasa y en volumen.
 
-! [Riesgo y volumen por sector](figuras/03_riesgo_volumen_sector.png)
+![Riesgo y volumen por sector](figuras/03_riesgo_volumen_sector.png)
 
 **Gravedad.** Frecuencia y gravedad no coinciden. En 2023–2025, transporte y comunicaciones tiene la mayor mortalidad (11,10 por cada $100\,000$ trabajadores) y servicios sociales y salud la menor (0,69). Minería tiene la menor tasa de accidentes (1,04 %), pero accidentes largos (33,4 días) y mortales (8,98).
 
-! [Gravedad por sector](figuras/03_gravedad_sector.png)
+![Gravedad por sector](figuras/03_gravedad_sector.png)
 
 **Brechas por sexo.** Las mujeres tienen menos accidentes del trabajo que los hombres (razón 0,83 en 2025), pero más accidentes de trayecto (1,48) y más enfermedades profesionales reconocidas (2,80).
 
-! [Brechas por sexo](figuras/03_brechas_sexo.png)
+![Brechas por sexo](figuras/03_brechas_sexo.png)
 
 **Territorio.** En 2025 Valparaíso tiene la mayor tasa (4,77 %, 1,41 veces la nacional), seguida por las regiones del sur; Atacama tiene la menor (2,23 %). Todas las regiones bajaron su tasa desde 2019. Atacama, en cambio, tiene la mayor mortalidad (16,57 por cada $100\,000$ trabajadores en 2023–2025).
 
-! [Mapas regionales](figuras/03_mapas_regionales.png)
+![Mapas regionales](figuras/03_mapas_regionales.png)
 
 **ACHS frente a MUSEG e IST.** En 2025 la ACHS tiene una tasa menor que las otras dos mutualidades en conjunto en 8 de 16 sectores, con diferencias menores que 1 pp en todos.
 
-! [ACHS frente a MUSEG e IST](figuras/03_achs_por_sector.png)
+![ACHS frente a MUSEG e IST](figuras/03_achs_por_sector.png)
 
 **Tamaño de empresa.** En 2015–2025 la tasa es máxima en empresas de 26 a 499 trabajadores (4,28 %), mientras que los días perdidos por accidente bajan de 27,51 en empresas de 1 a 9 trabajadores a 18,19 en las de 1.000 y más.
 
-! [Tamaño de empresa](figuras/03_tamano_empresa.png)
+![Tamaño de empresa](figuras/03_tamano_empresa.png)
 
 ## Limitaciones y próximos pasos
 
